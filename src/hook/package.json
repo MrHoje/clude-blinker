@@ -1,0 +1,8 @@
+{
+  "name": "claude-blinker-hook",
+  "version": "1.0.0",
+  "description": "Claude Code hook writer for ClaudeBlinker",
+  "main": "hook-writer.js",
+  "scripts": {},
+  "license": "MIT"
+}

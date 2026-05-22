@@ -1,0 +1,66 @@
+<Window x:Class="ClaudeBlinker.Views.FontDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="폰트 설정"
+        Width="340" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+
+    <Grid Margin="16,14,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 폰트 -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="폰트" VerticalAlignment="Center" FontSize="13"/>
+            <ComboBox x:Name="FontCombo" Grid.Column="1"
+                      FontSize="13"
+                      SelectionChanged="OnFontChanged"/>
+        </Grid>
+
+        <!-- 크기 -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48"/>
+                <ColumnDefinition Width="70"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="크기" VerticalAlignment="Center" FontSize="13"/>
+            <TextBox x:Name="SizeBox" Grid.Column="1"
+                     FontSize="13" TextAlignment="Center"
+                     VerticalContentAlignment="Center" Height="26"
+                     TextChanged="OnSizeChanged"/>
+            <TextBlock Grid.Column="2" Text="px"
+                       Margin="6,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="Gray"/>
+        </Grid>
+
+        <!-- 미리보기 -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Background="#F8F8F8"
+                Height="54" Margin="0,0,0,14">
+            <TextBlock x:Name="PreviewText"
+                       Text="claudeblinker  eghis2.0"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+        </Border>
+
+        <!-- 버튼 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="확인" Width="72" Height="28" Margin="0,0,8,0"
+                    IsDefault="True" Click="OnOk"/>
+            <Button Content="취소" Width="72" Height="28"
+                    IsCancel="True" Click="OnCancel"/>
+        </StackPanel>
+    </Grid>
+</Window>

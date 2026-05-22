@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Publish output
+bin/publish/
+
+# Release zip
+*.zip
+
+# Generated setup bat
+ClaudeBlinker_Setup.bat
+
+# Logs & temp
+*.log
+*.tmp
